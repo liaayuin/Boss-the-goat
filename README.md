@@ -1,27 +1,27 @@
-# Abay: The Living Journey — Prototype 0.4
+# Boss the Goat
 
-Welcome to Abay, where a calm walk turns into an urgent grass-delivery mission, Boss the goat has his own agenda, and the football occasionally believes it is the main character.
+*An Ethiopian-inspired adventure where the scenery is beautiful, the mission sounds simple, and one goat has already filed an appeal.*
 
-Made with big dreams, placeholder geometry, and the kind of project folder called “abay game test” because apparently “future international sensation” was too long.
+> **The goat has the roadmap. You’re just holding the grass.**
 
-## What is this?
+## The adventure
 
-A single-player adventure through Wanza Hill, a fictional highland village inspired by the Amhara region. Meet Hana, help prepare for guests, follow a scenic route, herd a runaway goat, kick a football, dance, take photos, and try not to let Boss become the project manager.
+Explore Wanza Hill, a fictional highland village inspired by the Amhara region. Meet Hana, help prepare for guests, follow a scenic route, herd Boss, kick a football, dance, take photos, and survive the occasional monkey committee meeting.
 
-The Journey Passport tracks discoveries and optional challenges. Stamps save locally between sessions. Photos save as PNGs with small JSON postcard records. No account, cloud upload, or goat email address is required.
+The Journey Passport remembers discoveries on this device. Photos are saved as PNGs with small JSON postcard records. No account, cloud upload, or goat email address is required.
 
-The game is a stylized prototype using placeholder geometry. Wanza Hill and its characters are fictional; this is not a documentary or a stand-in for all of Ethiopia. Cultural details need review by Ethiopian players and regional collaborators. The jokes are about the fictional characters and game chaos, not about real people or traditions.
+Wanza Hill and its characters are fictional. This prototype is not a documentary or a stand-in for all of Ethiopia. Cultural details need review from Ethiopian players and regional collaborators; the jokes are about the fictional characters and game chaos.
 
-## How to launch your adventure
+## Play it
 
-1. Install Godot 4.3 or newer. Godot 4.7.2, shown in the editor screenshot, is new enough.
-2. Open Godot Project Manager and choose Import.
-3. Select this folder’s project.godot file.
-4. Wait while Godot imports the audio. The computer is not frozen; it is just meeting every sound effect at once.
-5. Press F5 or click Run Project.
-6. Choose your character look, leave the region set to Amhara, and click Begin the journey. Other regions are marked planned because they need their own research before they become playable.
+1. Install Godot 4.3 or newer (Godot 4.7.2 works).
+2. Open Godot Project Manager and select **Import**.
+3. Choose this folder’s `project.godot` file.
+4. Wait for the editor to import the audio. Your computer is not frozen; it is meeting the entire sound department.
+5. Press **F5** or click **Run Project**.
+6. Pick a character look, keep the playable region selected, and choose **Begin the journey**.
 
-If the game opens but nothing happens, check whether Boss has stolen the keyboard. (He has not. Check the Output panel.)
+If nothing moves, check the Output panel. Boss has not stolen the keyboard. Probably.
 
 ## Controls
 
@@ -30,61 +30,48 @@ If the game opens but nothing happens, check whether Boss has stolen the keyboar
 | Move / look | WASD / mouse | Left / right stick |
 | Run | Shift | X |
 | Interact / continue | E or click dialogue | A |
-| Shout to scare monkeys | Space | Right stick click |
+| Scare monkeys | Space | Right stick click |
 | Kick the football | V or left click | Left stick click |
 | Take a photo | F | Right shoulder |
-| Open the Journey Passport | J | — |
+| Open Journey Passport | J | — |
 | Ask Abay Buddy for a hint or joke | H | Left shoulder |
 | Wave / dance | Q / R | Y / B |
 | Pause, volume, text size | Esc | Start |
 
-## Suggested first expedition
+## What to do first
 
-1. Find Hana. She has a plan, a deadline, and a suspicious amount of confidence in your grass-carrying ability.
-2. Gather three bundles of grass and bring them back. The goats are not certified couriers.
-3. Follow the path and enjoy the scenery. Hana may comment on your walking speed.
-4. Help Biniam herd Boss into the pen. Approach from the wrong side and Boss will demonstrate his advanced “away from the goal” technique.
-5. Reach the gorge viewpoint and press F for a photo. Press J any time to inspect your Passport.
-6. If you still have energy, try Evening Defense. The monkeys have formed a committee.
+1. Find Hana. She has a plan and an unreasonable amount of faith in your grass-carrying skills.
+2. Gather three bundles of grass and bring them back.
+3. Follow the path to Shepherd’s Rest.
+4. Help Biniam herd Boss into the pen. Boss considers “the other direction” a valid destination.
+5. Reach the gorge viewpoint, take a photo with **F**, and check your stamps with **J**.
+6. Try Evening Defense if you want a rematch with the monkeys’ committee.
 
-## The Journey Passport
+## Little extras
 
-Press J in the game to open your Passport. Earn optional stamps for meeting Hana, finding landmarks, helping Boss, scoring a goal, dancing, and saving a photo.
+- **Journey Passport:** Press **J** for optional discovery and challenge stamps. It saves locally in Godot’s user data.
+- **Abay Buddy:** Press **H** for offline scripted hints and jokes. There is no AI inside the phone, just confidence and questionable goat advice.
+- **Photos:** Each PNG gets a JSON postcard record with the region, capture time, and collected stamps.
 
-The Passport pauses the game while you read it. Progress is stored on this device in Godot’s user data. Each photo also gets a companion JSON postcard record with the region, current moment, capture time, and stamps collected.
+## Project contents
 
-## Abay Buddy
+- `scenes/`, `scripts/`, and `shaders/` power the playable prototype.
+- `data/` contains English text and region information.
+- `docs/` holds design, cultural research, outreach, and asset-license notes.
+- `tests/` contains small Godot gameplay checks.
+- `backup_phase2_integrated/`, `backup_phase1_integrated/`, and `backup_initial_prototype/` are archived snapshots, not extra game modes. They are retained for recovery and comparison.
 
-Abay Buddy is the game’s original scripted helper. Press H for hints or jokes. It works offline; there is no actual AI hiding in your phone. It is text in a box with excellent confidence and questionable goat advice.
+## Current limits
 
-## What is in the prototype?
+This is a single-player prototype. Multiplayer and Amharic and Afaan Oromo localization are not implemented yet. Some music and voice sounds are placeholders. Clothing, architecture, customs, and dialogue still need cultural review. The game needs more original art, animation, performance work, localization, and player feedback before a broad release.
 
-- A longer fictional route with a stream crossing, scenic stops, and village spaces.
-- A customizable placeholder player character.
-- Golden-hour lighting, wind, foliage, ambience, and sound effects.
-- A grass quest, runaway goat quest, football, emotes, photos, and gentle monkey slapstick.
-- An optional five-wave Evening Defense arcade mode.
-- A locally saved Passport and photo postcards.
+The automated test scripts have not been run on this copy in this editing session. Boss is not legally qualified to certify the build.
 
-## Repo-name comedy department
+## Repo-name jokes, approved by absolutely no goats
 
-The folder is currently named abay game test. The goat reviewed these alternatives and rejected all of them:
+- **Boss-the-goat:** One goat. Infinite side quests.
+- **Boss-the-goat:** The project manager has hooves and no calendar.
+- **Boss-the-goat:** You came for the scenery. You stayed because the goat blocked the path.
+- **Boss-the-goat:** Grass delivery, dramatic landscapes, and one very small livestock union.
 
-- **Abay Game Test:** The goat passed QA. The rest of us are still in beta.
-- **Abay Game Test:** One hill, three grass bundles, and 47 ways to lose track of Boss.
-- **abay-game-test:** Because “we are definitely shipping this” would not fit in a folder name.
-- **Abay: The Goat Has the Roadmap:** The game is technically about the journey. Boss disagrees.
-- **Abay 4.7: It Works on My Machine:** The official anthem of every prototype.
-
-## Known limits (the serious bit)
-
-This is a single-player prototype; multiplayer is not implemented. Amharic and Afaan Oromo are not available yet. The music and voice sounds are placeholders. Clothing, architecture, customs, and dialogue still need cultural review. The world needs more original art, animation, performance work, localization, and player feedback before it is ready for a broad release.
-
-Automated test scripts are in the tests folder. The Phase 4 source README reports passing tests on its source machine; this integrated build has not been run through those tests here.
-
-## Backups
-
-- backup_phase2_integrated contains the earlier Phase 2 build.
-- backup_phase1_integrated and backup_initial_prototype contain earlier snapshots.
-
-Now go meet Hana. Please do not promise Boss that you can keep him out of trouble.
+Have a lovely journey. If Boss asks you to sign anything, read the grass-related clauses first.

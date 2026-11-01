@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="20" fill="#3b2a1c"/><path d="M0 92 Q40 60 64 80 T128 66 V128 H0Z" fill="#6b8f3a"/><circle cx="92" cy="38" r="14" fill="#f2c14e"/><path d="M20 100 Q64 70 108 100" stroke="#8ec5e8" stroke-width="6" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17253a"/><stop offset=".58" stop-color="#684c58"/><stop offset="1" stop-color="#d28a58"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#89a66a"/><stop offset="1" stop-color="#3d654b"/></linearGradient>
+</defs>
+<rect width="256" height="256" rx="54" fill="url(#sky)"/>
+<circle cx="186" cy="70" r="27" fill="#ffd27a"/>
+<path d="M0 158 63 94l43 46 40-37 110 99v54H0z" fill="#738e70"/>
+<path d="m0 184 69-48 47 42 46-27 94 48v57H0z" fill="url(#hill)"/>
+<path d="M0 213q69-24 128 1t128 0v42H0z" fill="#315943"/>
+<!-- Boss: a simple, friendly goat silhouette with unmistakable ears and horns. -->
+<path d="M77 155 51 128q-8-9-2-17 6-8 14 1l26 24q13-10 31-10 19 0 32 11l23-25q8-9 15-2 7 8-1 17l-23 27q7 10 7 24v26H78v-27q0-13-1-22z" fill="#f3e6c8"/>
+<path d="M93 130q-13-16-5-32 10 9 13 23m42 7q14-17 7-32-10 9-14 24" fill="none" stroke="#f3e6c8" stroke-width="8" stroke-linecap="round"/>
+<path d="M110 162q3-5 7 0m17 0q3-5 7 0" fill="none" stroke="#26384a" stroke-width="6" stroke-linecap="round"/>
+<path d="M118 176q8 7 16 0" fill="none" stroke="#bd765c" stroke-width="5" stroke-linecap="round"/>
+<path d="M122 183v15q-3 10-10 11m10-11q3 10 10 11" fill="none" stroke="#e6d1a7" stroke-width="6" stroke-linecap="round"/>
+<circle cx="39" cy="45" r="3" fill="#fff1c9" opacity=".7"/><circle cx="70" cy="61" r="2.5" fill="#fff1c9" opacity=".6"/><circle cx="225" cy="125" r="3" fill="#fff1c9" opacity=".65"/>
+</svg>
