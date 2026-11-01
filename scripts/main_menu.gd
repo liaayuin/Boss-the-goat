@@ -30,6 +30,42 @@ func _ready() -> void:
 	bg.color = Color(0.15, 0.11, 0.08)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# Original dawn palette built in Godot, so the menu stays crisp without external assets.
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color("17253a"))
+	gradient.add_point(0.52, Color("59445a"))
+	gradient.set_color(1, Color("d28a58"))
+	var gradient_texture := GradientTexture2D.new()
+	gradient_texture.gradient = gradient
+	gradient_texture.fill_from = Vector2(0.5, 0.0)
+	gradient_texture.fill_to = Vector2(0.5, 1.0)
+	var sky := TextureRect.new()
+	sky.texture = gradient_texture
+	sky.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sky.stretch_mode = TextureRect.STRETCH_SCALE
+	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sky)
+	var horizon := ColorRect.new()
+	horizon.color = Color(0.13, 0.20, 0.19, 0.48)
+	horizon.anchor_top = 0.79
+	horizon.anchor_bottom = 1.0
+	horizon.anchor_right = 1.0
+	horizon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(horizon)
+	var sun := Panel.new()
+	sun.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	sun.position = Vector2(-190, -230)
+	sun.size = Vector2(88, 88)
+	sun.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sun_style := StyleBoxFlat.new()
+	sun_style.bg_color = Color(1.0, 0.76, 0.42, 0.88)
+	sun_style.corner_radius_top_left = 44
+	sun_style.corner_radius_top_right = 44
+	sun_style.corner_radius_bottom_left = 44
+	sun_style.corner_radius_bottom_right = 44
+	sun.add_theme_stylebox_override("panel", sun_style)
+	add_child(sun)
 
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
