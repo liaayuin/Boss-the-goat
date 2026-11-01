@@ -1,0 +1,7 @@
+[
+  {"id": "amhara", "playable": true},
+  {"id": "afar", "playable": false},
+  {"id": "harari", "playable": false},
+  {"id": "tigray", "playable": false},
+  {"id": "oromia", "playable": false}
+]

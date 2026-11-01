@@ -1,0 +1,52 @@
+{
+  "menu.title": "Abay: The Living Journey",
+  "menu.subtitle": "Prototype 0.1 - Wanza Hill",
+  "menu.start": "Begin the journey",
+  "menu.quit": "Quit",
+  "menu.language": "Language",
+  "menu.controls": "Move: WASD / left stick    Look: mouse / right stick\nRun: Shift    Interact / continue: E or click    Pause: Esc",
+  "menu.fiction": "Wanza Hill and its people are fictional, inspired by the Amhara highlands. The Abay (Blue Nile) and Lake Tana are real.",
+
+  "ui.continue": "[E] Continue",
+  "ui.prompt": "[E] %s",
+  "ui.resume": "Resume",
+  "ui.text_normal": "Text size: Normal",
+  "ui.text_large": "Text size: Large",
+  "ui.main_menu": "Main menu",
+  "ui.paused": "Paused",
+  "ui.play_again": "Play again",
+
+  "obj.talk_hana": "Talk to Hana",
+  "obj.collect": "Gather fresh grass for Hana's house (%d/%d)",
+  "obj.return": "Bring the grass back to Hana",
+  "obj.travel": "Follow the path north to the viewpoint",
+  "obj.done": "Journey complete",
+
+  "prompt.talk": "Talk to Hana",
+  "prompt.give": "Give Hana the grass",
+  "prompt.grass": "Pick fresh grass",
+  "prompt.lookout": "Look out over the gorge",
+
+  "toast.place": "Wanza Hill (fictional)",
+  "toast.grass": "Fresh grass gathered (%d/%d)",
+  "toast.grass_done": "That's all of it! Bring it back to Hana.",
+
+  "hana.name": "Hana",
+  "hana.intro_1": "Selam! You made it up the hill just in time. I'm Hana. Welcome to Wanza Hill.",
+  "hana.intro_2": "Guests are coming this evening, and Grandmother wants the house ready for coffee. When company comes, we spread fresh grass on the floor.",
+  "hana.intro_3": "Could you gather three bundles from the meadows around the village? Look for the golden glow in the grass.",
+  "hana.intro_4": "Take your time. The hill is lovely at this hour.",
+  "hana.collect_reminder": "Three bundles, please. You have %d of %d so far. Follow the golden glow.",
+  "hana.return_1": "Perfect! It smells like rain and sunshine at once. Thank you.",
+  "hana.return_2": "Now the house is ready. Come, let me tell you why I love this hill. Past the trees, the path ends where the land drops away into a great gorge.",
+  "hana.return_3": "Far below runs the Abay, the river many people know as the Blue Nile. Go and see it for yourself. Follow the path north. I will finish up here.",
+  "hana.travel_reminder": "Follow the path north to the viewpoint. You will know it when the land opens up.",
+
+  "narrator.name": "",
+  "view.1": "The ground falls away. Far below, a river shines through a canyon so wide the clouds seem to rest inside it.",
+  "view.2": "This is the Abay. Its waters begin near Lake Tana and travel a long way through the highlands, cutting a gorge like this one.",
+  "view.3": "Behind you, fresh grass and the promise of coffee are waiting on Wanza Hill. This is only the beginning of the journey.",
+
+  "end.title": "Journey complete",
+  "end.body": "You helped Hana prepare for her guests and found the Abay.\n\nWanza Hill and Hana are fictional. The Abay and Lake Tana are real places. Cultural details in this prototype are placeholders awaiting review by Ethiopian cultural reviewers."
+}
