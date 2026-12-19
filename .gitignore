@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .godot/
 *.import
 export/
@@ -5,3 +6,11 @@ export/
 
 __pycache__/
 *.py[cod]
+=======
+.godot/
+*.import
+export/
+*.translation
+config.bat
+node_modules
+>>>>>>> ac7917371af53ce1c30fd414b1aa053af9258ceb

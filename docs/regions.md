@@ -35,3 +35,7 @@ The current chapter details remain placeholders until that process is complete.
 The district names are prompts for a fictional route, not a claim that one walk represents Addis Ababa. The city tourism commission lists museums, monuments, Entoto green spaces and other city destinations; the Ethiopian Railways Corporation documents the Addis light-rail project. The current level uses generic, unbranded silhouettes and makes no claim about exact routes, fares, museum holdings or architectural accuracy. Sources: [Addis Ababa Tourism Commission](https://aatc.gov.et/); [Ethiopian Railways Corporation — Addis Ababa Light Rail](https://erc.gov.et/project/addis-ababa-light-rail-transport/).
 
 The plaza is a public-space environment only. It has no Meskel/Demera bonfire or religious-event gameplay. The gallery is fictional and has no factual artifact cards yet; those need cited sources and local review.
+# Regional city expansion
+
+The nine city concepts, per-city review questions, sensitivities, and placeholder Learn-card sources are tracked in [`cities.md`](cities.md) and `data/cities.json`. Every Learn card and greeting remains draft until reviewed by appropriate fluent speakers and local collaborators. The city generator is a prototype foundation; these cities are not yet integrated as complete chapters or reachable from an Addis hub.
+

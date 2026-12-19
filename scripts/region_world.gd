@@ -62,7 +62,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = false
 	rid = Game.region
-	cfg = RegionData.REGIONS[rid]
+	cfg = RegionData.get_region_data(rid)
+	if cfg.is_empty():
+		push_error("No region configuration found for: %s" % rid)
+		return
 	Game.reset()
 	_rng.seed = rid.hash()
 	terrain = TerrainScript.new()

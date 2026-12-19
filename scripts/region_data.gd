@@ -110,3 +110,41 @@ const REGIONS := {
 		"guide_texts": {"intro": ["addis.intro_1", "addis.intro_2"], "revisit": "addis.revisit", "collected": ["addis.collected"], "bridge": "addis.bridge_hint", "game_intro": ["addis.game_intro"], "game_done": ["addis.game_done"], "final": ["addis.final"]}
 	},
 }
+
+static func get_region_data(region_id: String) -> Dictionary:
+	if REGIONS.has(region_id):
+		return REGIONS[region_id]
+	var cities_file := FileAccess.open("res://data/cities.json", FileAccess.READ)
+	if cities_file == null:
+		return {}
+	var cities: Variant = JSON.parse_string(cities_file.get_as_text())
+	if not (cities is Array):
+		return {}
+	for city in cities:
+		if city.get("id", "") != region_id:
+			continue
+		var base: Dictionary = REGIONS["addis_ababa"].duplicate(true)
+		base["title_key"] = String(city["name_key"])
+		base["city_id"] = region_id
+		base["sky"] = base["sky"].duplicate(true)
+		base["sky"]["top"] = Color.from_string(String(city["palette"][0]), Color(0.3, 0.4, 0.55))
+		base["sky"]["horizon"] = Color.from_string(String(city["palette"][1]), Color(0.8, 0.65, 0.48))
+		base["sky"]["ground"] = Color.from_string(String(city["palette"][2]), Color(0.45, 0.42, 0.35))
+		base["districts"] = []
+		base["items"] = []
+		base["zones"] = [Vector3(0, 38, 20)]
+		for i in city["districts"].size():
+			var district: Dictionary = city["districts"][i]
+			var pos := Vector2(float((i % 2) * 8 - 4), -float(i + 1) * 35.0)
+			base["districts"].append({"id": district["id"], "name_key": "city.%s.district.%s" % [region_id, district["id"]], "stamp": district["stamp"], "pos": pos})
+			base["items"].append(pos)
+			base["zones"].append(Vector3(pos.x, pos.y, 20))
+		base["path"] = [Vector2(0, 42), Vector2(0, 18), Vector2(-4, -18), Vector2(4, -50), Vector2(0, -88), Vector2(0, -126), Vector2(0, -160)]
+		base["north_z"] = -166.0
+		base["dest"] = Vector2(0, -158)
+		base["guide_texts"] = {"intro": ["city.%s.intro" % region_id], "revisit": "city.%s.revisit" % region_id, "collected": ["city.%s.collected" % region_id], "bridge": "city.generic.bridge", "game_intro": ["city.%s.activity" % region_id], "game_done": ["city.generic.done"], "final": ["city.%s.final" % region_id]}
+		base["game"] = "rhythm"
+		base["rhythm_kind"] = "city"
+		base["item_kind"] = "postcard"
+		return base
+	return {}
