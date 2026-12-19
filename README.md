@@ -1,77 +1,87 @@
-# Boss the Goat
+# Abay: The Living Journey
 
-*An Ethiopian-inspired adventure where the scenery is beautiful, the mission sounds simple, and one goat has already filed an appeal.*
+**A stylized Ethiopian-inspired adventure about memorable places, small discoveries, and one goat with very large opinions.**
 
-> **The goat has the roadmap. You’re just holding the grass.**
+Explore six playable chapters, meet fictional characters, take photos, try short cultural-game-inspired activities, and collect memories for your Journey Passport. Somewhere along the route, Boss the goat is probably ignoring a clearly marked boundary.
 
-## The adventure
+> The scenery is yours to explore. The goat considers the whole map his.
 
-Explore Wanza Hill, a fictional highland village inspired by the Amhara region. Meet Hana, help prepare for guests, follow a scenic route, herd Boss, kick a football, dance, take photos, and survive the occasional monkey committee meeting.
+## About the game
 
-The Journey Passport remembers discoveries on this device. Photos are saved as PNGs with small JSON postcard records. No account, cloud upload, or goat email address is required.
+*Abay: The Living Journey* is a single-player 3D prototype built with Godot. Its fictional chapters draw inspiration from Ethiopian landscapes and city life. The project is being developed as a respectful, playful adventure, with regional details treated as work in progress and cultural review welcomed.
 
-Wanza Hill and its characters are fictional. This prototype is not a documentary or a stand-in for all of Ethiopia. Cultural details need review from Ethiopian players and regional collaborators; the jokes are about the fictional characters and game chaos.
+### What you can play
 
-## Play it
+- **Addis Ababa** — a fictional city route with six postcard stops and an original rhythm challenge.
+- **Amhara** — a highland journey with Boss the goat, a gorge viewpoint, football, Gebeta, and rhythm activities.
+- **Afar** — a fictional salt-land route and photo expedition.
+- **Harari** — a fictional walled-city-inspired route, market errands, and Gebeta.
+- **Tigray** — a fictional highland route and rhythm activity.
+- **Oromia** — a Bale-inspired route with wildlife spotting and a short Buna interaction.
 
-1. Install Godot 4.3 or newer (Godot 4.7.2 works).
-2. Open Godot Project Manager and select **Import**.
-3. Choose this folder’s `project.godot` file.
-4. Wait for the editor to import the audio. Your computer is not frozen; it is meeting the entire sound department.
-5. Press **F5** or click **Run Project**.
-6. Pick a character look, keep the playable region selected, and choose **Begin the journey**.
+The Journey Passport keeps collected stamps and completed chapters on the local device. Abay Buddy offers offline hints, occasionally with the confidence of someone who has never read a map.
 
-If nothing moves, check the Output panel. Boss has not stolen the keyboard. Probably.
+## Getting started
+
+### Requirements
+
+- [Godot Engine](https://godotengine.org/download/) 4.7 or newer
+- Windows, macOS, or Linux capable of running Godot
+
+### Run from the editor
+
+1. Clone or download this repository.
+2. Open **Godot Project Manager** and select **Import**.
+3. Choose the repository’s `project.godot` file.
+4. Wait for the project scan to finish, then press **F6** to run the main menu or **F5** to run the project.
+5. Choose a language and chapter, then select **Begin the journey**.
 
 ## Controls
 
-| Action | Keyboard / mouse | Gamepad |
+| Action | Keyboard and mouse | Gamepad |
 |---|---|---|
 | Move / look | WASD / mouse | Left / right stick |
 | Run | Shift | X |
-| Interact / continue | E or click dialogue | A |
+| Interact / continue dialogue | E / click dialogue | A |
 | Scare monkeys | Space | Right stick click |
-| Kick the football | V or left click | Left stick click |
+| Kick the football | V / left click | Left stick click |
 | Take a photo | F | Right shoulder |
 | Open Journey Passport | J | — |
-| Ask Abay Buddy for a hint or joke | H | Left shoulder |
+| Ask Abay Buddy for a hint | H | Left shoulder |
 | Wave / dance | Q / R | Y / B |
-| Pause, volume, text size | Esc | Start |
+| Pause and settings | Esc | Start |
+| Rhythm challenge | Arrow keys or A/W/D; on-screen buttons | D-pad |
+| Gebeta | Click or tap a pit | — |
 
-## What to do first
+## Project structure
 
-1. Find Hana. She has a plan and an unreasonable amount of faith in your grass-carrying skills.
-2. Gather three bundles of grass and bring them back.
-3. Follow the path to Shepherd’s Rest.
-4. Help Biniam herd Boss into the pen. Boss considers “the other direction” a valid destination.
-5. Reach the gorge viewpoint, take a photo with **F**, and check your stamps with **J**.
-6. Try Evening Defense if you want a rematch with the monkeys’ committee.
+```text
+assets/       Fonts and other game assets
+audio/        Sound effects, music, and voice assets
+data/         Chapter and localization data
+docs/         Design notes, cultural review, licensing, and roadmap
+scenes/       Godot scenes
+scripts/      Gameplay systems and procedural character models
+shaders/      Visual shaders
+tests/        Gameplay and catalog checks
+```
 
-## Little extras
+## Cultural and creative notes
 
-- **Journey Passport:** Press **J** for optional discovery and challenge stamps. It saves locally in Godot’s user data.
-- **Abay Buddy:** Press **H** for offline scripted hints and jokes. There is no AI inside the phone, just confidence and questionable goat advice.
-- **Photos:** Each PNG gets a JSON postcard record with the region, capture time, and collected stamps.
+The chapters are fictional settings inspired by real regions; characters and specific routes are not documentary representations. Gebeta is presented as a simplified Kalah-style practice variant, since rules vary between communities and families. The Buna activity is a short coffee-preparation-inspired interaction, not a simulation of the full ceremony. Addis landmarks and transit are represented with fictional layouts and unbranded props.
 
-## Project contents
+Amharic and Afaan Oromoo translations are drafts. Music, voice, activities, clothing, architecture, and regional details need continued review with fluent speakers and Ethiopian collaborators. See [`docs/regions.md`](docs/regions.md), [`docs/localization.md`](docs/localization.md), and [`docs/asset_license_register.md`](docs/asset_license_register.md) for current notes.
 
-- `scenes/`, `scripts/`, and `shaders/` power the playable prototype.
-- `data/` contains English text and region information.
-- `docs/` holds design, cultural research, outreach, and asset-license notes.
-- `tests/` contains small Godot gameplay checks.
-- `backup_phase2_integrated/`, `backup_phase1_integrated/`, and `backup_initial_prototype/` are archived snapshots, not extra game modes. They are retained for recovery and comparison.
+## Current status
 
-## Current limits
+This is a prototype, not a finished commercial release. It is stylized rather than photorealistic. Some scenery uses procedural shapes, some audio and translations are placeholders, and there is no in-world travel hub yet. Mobile controls, platform exports, performance targets, and release testing remain in development.
 
-This is a single-player prototype. Multiplayer and Amharic and Afaan Oromo localization are not implemented yet. Some music and voice sounds are placeholders. Clothing, architecture, customs, and dialogue still need cultural review. The game needs more original art, animation, performance work, localization, and player feedback before a broad release.
+## Contributing
 
-The automated test scripts have not been run on this copy in this editing session. Boss is not legally qualified to certify the build.
+Bug reports, gameplay feedback, and respectful cultural corrections are welcome. Please include your Godot version, operating system, steps to reproduce a bug, and any relevant screenshots or logs. For cultural feedback, note the region or community context where possible.
 
-## Repo-name jokes, approved by absolutely no goats
+## The goat's official statement
 
-- **Boss-the-goat:** One goat. Infinite side quests.
-- **Boss-the-goat:** The project manager has hooves and no calendar.
-- **Boss-the-goat:** You came for the scenery. You stayed because the goat blocked the path.
-- **Boss-the-goat:** Grass delivery, dramatic landscapes, and one very small livestock union.
+Boss has reviewed this README and requests a larger portrait, three more hills, and unrestricted access to the snack inventory. The development team has referred the request to a committee consisting of one fence.
 
-Have a lovely journey. If Boss asks you to sign anything, read the grass-related clauses first.
+Enjoy the journey. Keep an eye on your grass.

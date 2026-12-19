@@ -24,4 +24,3 @@ its attack (like action-adventure games), physics football fun. All art, names, 
 ## Balance notes (to tune with playtesters)
 Raid timing (11 s then every 20 s, max 3 raids), monkey speed 4.8-5.8 vs player run 7.5, shout radius 6 m / cooldown 3 s,
 boss charge 11 m/s for 0.85 s. Bot tests: the win path is completable; the lose path triggers when sacks are ignored.
-

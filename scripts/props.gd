@@ -29,6 +29,9 @@ static func texture(kind: String) -> Texture2D:
 			"stone":
 				n.noise_type = FastNoiseLite.TYPE_CELLULAR
 				n.frequency = 0.05
+			"skin":
+				n.noise_type = FastNoiseLite.TYPE_CELLULAR
+				n.frequency = 0.5
 			"cloth":
 				n.noise_type = FastNoiseLite.TYPE_VALUE
 				n.frequency = 0.35
@@ -132,6 +135,8 @@ static func label(parent: Node, text: String, pos: Vector3, size: int = 40, colo
 	l.outline_size = 10
 	l.modulate = color
 	l.position = pos
+	if Game.ui_font:
+		l.font = Game.ui_font
 	parent.add_child(l)
 	return l
 

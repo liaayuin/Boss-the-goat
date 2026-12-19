@@ -37,6 +37,11 @@ func stream_z(x: float) -> float:
 	return STREAM_Z + 4.0 * sin(x * 0.05)
 
 
+func stream_carve(x: float, z: float) -> float:
+	# 2.4 m deep channel with walkable (about 43 degree) banks: step in and you get swept away; use the bridge
+	return 2.4 * (1.0 - smoothstep(1.0, 3.8, absf(z - stream_z(x))))
+
+
 func river_x(z: float) -> float:
 	return 10.0 + 28.0 * sin(z * 0.011)
 
@@ -98,7 +103,7 @@ func h(x: float, z: float) -> float:
 	land += terrace_rise(x, z)
 	# stream channel (wadeable); the footbridge keeps your feet dry
 	var dz := absf(z - stream_z(x))
-	land -= 0.55 * (1.0 - smoothstep(0.8, 2.9, dz))
+	land -= stream_carve(x, z)
 	# the gorge
 	var zz := GORGE_Z - z
 	if zz > 0.0:
@@ -140,7 +145,7 @@ func color_at(x: float, z: float, y: float, ny: float) -> Color:
 		c = c.lerp(crop, 1.0 - smoothstep(-32.0, -22.0, x))
 
 	# wet soil at the stream
-	var wet := 1.0 - smoothstep(1.2, 3.4, absf(z - stream_z(x)))
+	var wet := 1.0 - smoothstep(1.2, 4.2, absf(z - stream_z(x)))
 	c = c.lerp(Color(0.24, 0.21, 0.15), wet * 0.7)
 
 	# dirt: village yard, meeting tree, rest area, paths

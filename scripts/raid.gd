@@ -75,7 +75,7 @@ func _emit_status() -> void:
 
 # ------------------------------------------------------------------ monkeys
 func _claimed(t: Node3D) -> bool:
-	return t.get_meta("claimed_by", null) != null
+	return (t.get_meta("claimed_by") if t.has_meta("claimed_by") else null) != null
 
 
 func provide_target(m) -> Node3D:

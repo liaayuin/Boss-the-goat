@@ -25,7 +25,13 @@ No entry below is VERIFIED yet: sources must be gathered and reviewers consulted
 | Grivet monkeys as comic "thieves" | UNCERTAIN | Monkeys raiding crops is common worldwide; confirm the species and that the humor is not offensive locally. Nobody is harmed. | - | - |
 | Jebena, brazier, cups, woven stick fence, stone-footed round houses | UNCERTAIN | Placeholder props for the coffee theme and compounds. Need reference photos and review of shapes, colors and arrangement. | - | - |
 | Golden-hour lighting | INVENTED | "Evening coffee" mood; not a claim about any real place or season. | - | - |
-| Other regions (Afar, Harari, Tigray, Oromia) | NOT STARTED | See docs/regions.md | - | - |
+| Gebeta (mancala-family) rules | UNCERTAIN | Prototype uses a simplified Kalah-style variant; real Gebeta rules vary by region and family. Check with players. | - | - |
+| Eskista dance-off, kebero drum rhythm, buna ceremony games | UNCERTAIN | Living traditions shown as playful placeholders. Reviewers must approve presentation, music, steps and the order of the coffee ceremony. | - | - |
+| Afar chapter (salt caravan, camels, dome huts, Dallol pools) | UNCERTAIN | Salt work is hard real labor; avoid trivializing. Clothing/huts placeholders. | - | - |
+| Harari chapter (walls, gate, colorful houses, stalls) | UNCERTAIN | Colors and shapes are inspired by Harar Jugol, not accurate. Mosques and shrines not modeled. | - | - |
+| Tigray chapter (sandstone towers, stone houses, euphorbia, kebero) | UNCERTAIN | Churches/sacred sites intentionally not modeled. Recent conflict: local leadership required. | - | - |
+| Oromia chapter (Bale moorland, lobelia, wolf/nyala, buna) | UNCERTAIN | Wildlife/plants plausible for Bale; camp and clothing placeholders. Irreecha/Gadaa not used. | - | - |
+| Amharic and Afaan Oromo text and voices | DRAFT | AI-written drafts and robotic TTS. Need fluent review and real actors (docs/localization.md). | - | - |
 
 ## Research to do before Phase 2-4
 Landscape/vegetation of the Lake Tana + Blue Nile Gorge area; village layout; clothing; household objects; everyday

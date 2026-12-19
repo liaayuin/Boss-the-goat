@@ -1,36 +1,37 @@
-# Region Registry
+# Region Registry and Cultural Review
 
-Rule from the design brief: **one region at a time, each with its own research, collaborators, characters and
-visual identity. Never blend them.** Only Amhara is built. The others appear in the menu as "planned" so the structure
-is ready, and each needs the checklist below completed before any art is made.
+The game contains five playable **fictional prototype chapters**. Each chapter combines a distinct landscape, route, and short activity. None is an authoritative representation of a whole region or community. Work with local collaborators from the relevant communities before adding detailed clothing, language, architecture, history, music, or practice.
 
-All facts below are my general knowledge, marked UNVERIFIED. Verify each with a named source and a local reviewer
-before using it in the game.
+| Chapter | Current prototype | Review priorities |
+| Addis Ababa | New fictional walkable city route: Entoto viewpoint, civic plaza, Piazza-inspired blocks, market lanes, fictional gallery quarter, café street | Ask Addis-based collaborators to review language, transit, architecture and daily-life details. Keep sacred practice outside gameplay. |
+|---|---|---|
+| Amhara Highlands (Lake Tana / Abay gorge) | Wanza Hill village story, football, Gebeta practice board, rhythm challenge | Do not let one fictional highland village stand for all Amhara or Ethiopia; review names, home details, and game presentation. |
+| Afar (Danakil / Dallol inspired) | Salt-land route and photo expedition | Afar collaborators should guide framing of salt work, climate, travel, and daily life. Avoid presenting hardship as spectacle. |
+| Harari (Harar Jugol inspired) | Walled-city inspired route, market errands, Gebeta practice board | Harari reviewers should guide language, architecture, market details, and boundaries around sacred spaces. |
+| Tigray | Highland route and placeholder Kebero rhythm challenge | Tigrayan collaborators should guide music, names, history, and any material connected to living memory or sacred sites. |
+| Oromia (Bale inspired) | Moorland route, wildlife spotting, Buna coffee-preparation interaction | Oromia is diverse; keep the setting specific. Afaan Oromoo speakers and coffee-culture reviewers should guide text and presentation. |
 
-| Region | Status | One-line identity | Biggest care points |
-|---|---|---|---|
-| Amhara Highlands (Lake Tana / Abay gorge) | PLAYABLE prototype (fictional village) | Highland meadows, stone-and-thatch villages, terraces, the Abay gorge | Do not let "highland Amhara" stand for all Ethiopia |
-| Afar (Danakil Depression, Dallol) | Planned | Extremely hot, very low-lying salt flats, colorful Dallol hydrothermal field, volcanic land; Afar people, salt trade and camel caravans | Heat/safety fantasy vs. real hardship of salt workers; real security and travel-advisory concerns; Afar voices essential; no "exotic wasteland" framing |
-| Harari (Harar Jugol) | Planned | Old walled city, narrow lanes, markets, mosques, distinct Harari culture and language | Dense architecture = expensive assets; sacred mosques and shrines are not game props; Harari reviewers essential |
-| Tigray | Planned | Ancient highlands, rock-hewn churches, Aksum and Yeha-era history | Very recent conflict and ongoing trauma; sacred churches; history must be separated carefully from fiction; Tigrayan collaborators must lead |
-| Oromia | Planned | Ethiopia's largest region: Bale Mountains, lakes, forests, farmland, coffee country; Afaan Oromo | Too big to be one place: pick ONE sub-area (e.g. Bale Mountains); Irreecha and Gadaa are living cultural/sacred practices, not mini-games; Afaan Oromo reviewers essential |
+## Playable game prototypes
 
-## Checklist before a region becomes a build target
-1. Named local collaborator or reviewer (paid or credited) who agrees to lead cultural review.
-2. One chosen sub-area (not the whole region) and a written reason.
-3. Reference set: landscape, architecture, clothing, transport, everyday work, language, history (each with source).
-4. Fictional route + characters, labeled fictional.
-5. List of things we will NOT show or gamify (sacred sites/rituals, trauma, stereotypes).
-6. Performance spike scene (does this landscape fit the budget?).
-7. Visual identity sheet: palette, materials, silhouettes. Must be clearly different from other regions.
+- **Gebeta:** the current implementation is a simplified Kalah-style practice variant with sowing, stores, extra turns, and captures. Gebeta-family board games have regional and family variations; do not present this implementation as the single authentic rule set. Confirm any named variant and rules with local players.
+- **Eskista / Kebero rhythm:** current charts are original placeholder gameplay patterns with generic three-lane controls, not documented dance steps or traditional drum arrangements. Use reviewed recordings, rhythms, and movement only with permission and proper credit.
+- **Buna interaction:** current roasting and pouring activity is a compact game mechanic inspired by coffee preparation. It does not represent the full ceremony or its regional variations.
+- **Afar photo expedition, Harari market errands, football, and defense mode:** fictional game activities; avoid assigning them traditional status without evidence and community review.
 
-## Suggested order (my recommendation, your call)
-Amhara (now) -> Oromia/Bale (landscape-led, large audience, Afaan Oromo already planned) -> Harari (compact, city-scale) ->
-Afar (needs very different gameplay: heat, salt, caravans) -> Tigray (only with strong local leadership). The brief puts
-new regions at Phase 7, after the single-player chapter and cooperative play work.
+## Before expanding a chapter
 
-## What each region might mean for gameplay (ideas only, not commitments)
-- Afar: a caravan-style journey where pacing and water matter, shown respectfully; surreal color landscapes of Dallol.
-- Harari: wandering a maze of lanes, finding the way by sound and landmarks; market errands.
-- Tigray: slow, contemplative route toward a hilltop; heavy emphasis on listening to local stories.
-- Oromia/Bale: high-altitude moorland, wildlife spotting, camp-fire stories.
+1. Work with a named local collaborator or reviewer who agrees to guide the chapter.
+2. Choose one specific place or sub-area rather than representing an entire region.
+3. Gather sourced references for landscapes, buildings, clothing, language, daily work, and history.
+4. Mark fictional characters and routes clearly.
+5. Decide what should not be shown or turned into a challenge, including sacred practices and recent trauma.
+6. Review translations, voice, music, and visual references with fluent speakers and local contributors.
+7. Credit collaborators and obtain permission for any recordings, stories, likenesses, or cultural materials.
+
+The current chapter details remain placeholders until that process is complete.
+
+## Addis references and boundaries
+
+The district names are prompts for a fictional route, not a claim that one walk represents Addis Ababa. The city tourism commission lists museums, monuments, Entoto green spaces and other city destinations; the Ethiopian Railways Corporation documents the Addis light-rail project. The current level uses generic, unbranded silhouettes and makes no claim about exact routes, fares, museum holdings or architectural accuracy. Sources: [Addis Ababa Tourism Commission](https://aatc.gov.et/); [Ethiopian Railways Corporation — Addis Ababa Light Rail](https://erc.gov.et/project/addis-ababa-light-rail-transport/).
+
+The plaza is a public-space environment only. It has no Meskel/Demera bonfire or religious-event gameplay. The gallery is fictional and has no factual artifact cards yet; those need cited sources and local review.

@@ -18,4 +18,3 @@ Do NOT use text-to-speech or machine translation as final dialogue.
 ## Music (next step)
 Replace the placeholder with an original score by an Ethiopian musician (instruments such as the krar, masenqo,
 washint, kebero) so the sound is authentic and fairly credited.
-

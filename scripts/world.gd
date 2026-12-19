@@ -1,7 +1,7 @@
 extends Node3D
 ## Phase 3 world: "Evening Coffee at Wanza Hill" (FICTIONAL village, Amhara-highlands inspired).
 ## Quest: grass for Hana -> walk with Hana (Old Wanza, stream, fork, Shepherd's Rest) -> herd Biniam's goat
-## -> gorge viewpoint -> group photo. Plus: football, selfies, Abay Buddy phone hints, signal bars, emotes.
+## -> gorge viewpoint -> group photo. Plus: football, selfies, Claude phone hints, signal bars, emotes.
 
 const TerrainScript = preload("res://scripts/terrain.gd")
 const PropsScript = preload("res://scripts/props.gd")
@@ -12,6 +12,10 @@ const InteractableScript = preload("res://scripts/interactable.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const FxScript = preload("res://scripts/fx.gd")
 const RaidScript = preload("res://scripts/raid.gd")
+const EnvUtil = preload("res://scripts/env_util.gd")
+const GebetaScript = preload("res://scripts/gebeta.gd")
+const RhythmScript = preload("res://scripts/rhythm.gd")
+const BRIDGE_X := -4.0
 
 # Dialogue lines: [speaker_key, text_key, optional format args]
 const HANA_INTRO := [["hana.name", "hana.intro_1"], ["hana.name", "hana.intro_2"], ["hana.name", "hana.intro_3"], ["hana.name", "hana.intro_4"]]
@@ -89,6 +93,11 @@ var _shout_cd := 0.0
 var _kick_cd := 0.0
 var _raids_started := false
 var _sack_nodes: Array = []
+var gebeta_spot
+var eskista_spot
+var _checkpoint := Vector3(0, 1, 40)
+var _cp_t := 0.0
+var _respawn_cool := 0.0
 
 
 func _ready() -> void:
@@ -167,67 +176,15 @@ func _v3(v: Vector2, y_off: float = 0.0) -> Vector3:
 # =====================================================================
 func _build_environment() -> void:
 	var guard := Game.mode == "guard"
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.16, 0.30, 0.62) if not guard else Color(0.10, 0.12, 0.30)
-	sky_mat.sky_horizon_color = Color(0.93, 0.72, 0.52) if not guard else Color(0.95, 0.45, 0.28)
-	sky_mat.ground_horizon_color = Color(0.85, 0.66, 0.50)
-	sky_mat.ground_bottom_color = Color(0.30, 0.30, 0.30)
-	sky_mat.sky_curve = 0.22
-	sky_mat.sun_angle_max = 28.0
-	sky_mat.sun_curve = 0.12
-	var sky := Sky.new()
-	sky.sky_material = sky_mat
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.52, 0.60, 0.78) if not guard else Color(0.40, 0.42, 0.65)
-	env.ambient_light_energy = 0.9
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 1.0
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.86, 0.74, 0.64) if not guard else Color(0.62, 0.42, 0.42)
-	env.fog_density = 0.0011
-	env.fog_sun_scatter = 0.35
-	env.glow_enabled = true
-	env.glow_intensity = 0.55
-	env.glow_bloom = 0.06
-	env.glow_hdr_threshold = 1.1
-	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.10
-	env.adjustment_contrast = 1.06
-	var we := WorldEnvironment.new()
-	we.environment = env
-	add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-27, -38, 0) if not guard else Vector3(-12, -38, 0)
-	sun.light_color = Color(1.0, 0.80, 0.58) if not guard else Color(1.0, 0.58, 0.38)
-	sun.light_energy = 1.1
-	sun.shadow_enabled = true
-	sun.shadow_blur = 1.6
-	sun.directional_shadow_max_distance = 110.0
-	add_child(sun)
-	# a few soft clouds
-	var cm := StandardMaterial3D.new()
-	cm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	cm.albedo_color = Color(1, 1, 1, 0.92)
-	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	cm.disable_fog = true
-	for i in 12:
-		var cloud := Node3D.new()
-		cloud.position = Vector3(_rng.randf_range(-300, 300), _rng.randf_range(130, 190), _rng.randf_range(-600, 60))
-		add_child(cloud)
-		for k in 5:
-			var sm := SphereMesh.new()
-			sm.radius = _rng.randf_range(14, 24)
-			sm.height = sm.radius * 1.0
-			var mi := MeshInstance3D.new()
-			mi.mesh = sm
-			mi.material_override = cm
-			mi.position = Vector3(k * 16.0 - 32.0, _rng.randf_range(-3, 4), _rng.randf_range(-6, 6))
-			mi.scale = Vector3(1.5, 0.5, 1.0)
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			cloud.add_child(mi)
+	EnvUtil.build(self, {
+		"top": Color(0.16, 0.30, 0.62) if not guard else Color(0.10, 0.12, 0.30),
+		"horizon": Color(0.93, 0.72, 0.52) if not guard else Color(0.95, 0.45, 0.28),
+		"ground": Color(0.85, 0.66, 0.50), "cloud": 0.5,
+		"sun_color": Color(1.0, 0.82, 0.58) if not guard else Color(1.0, 0.6, 0.4),
+		"ambient": Color(0.52, 0.60, 0.78) if not guard else Color(0.40, 0.42, 0.65), "ambient_energy": 0.95,
+		"fog": Color(0.86, 0.74, 0.64) if not guard else Color(0.62, 0.42, 0.42), "fog_density": 0.0011,
+		"sun_rot": Vector3(-27, -38, 0) if not guard else Vector3(-12, -38, 0),
+		"sun_light": Color(1.0, 0.80, 0.58) if not guard else Color(1.0, 0.58, 0.38), "sun_energy": 1.1})
 
 
 func _build_terrain() -> void:
@@ -268,58 +225,28 @@ func _wall(size: Vector3, pos: Vector3) -> void:
 	add_child(b)
 
 
-func _water_mat(color: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.08
-	m.metallic = 0.25
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return m
-
-
-func _ribbon(points: Array, half_w: float, color: Color) -> void:
-	# points: Array of Vector3 centerline; ribbon extends +/- half_w in X (stream) -> we pass 'along' as polyline
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in points.size() - 1:
-		var a: Vector3 = points[i]
-		var b: Vector3 = points[i + 1]
-		var dir := (b - a)
-		dir.y = 0.0
-		var n := Vector3(-dir.z, 0, dir.x).normalized() * half_w
-		var a1 := a + n
-		var a2 := a - n
-		var b1 := b + n
-		var b2 := b - n
-		for v in [a1, b1, a2, b1, b2, a2]:
-			st.set_normal(Vector3.UP)
-			st.add_vertex(v)
-	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
-	mi.material_override = _water_mat(color)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(mi)
-
-
 func _build_water() -> void:
 	var pts := []
 	var x := -70.0
 	while x <= 70.0:
-		pts.append(Vector3(x, terrain.h(x, terrain.stream_z(x)) + 0.29, terrain.stream_z(x)))
+		var zs: float = terrain.stream_z(x)
+		pts.append(Vector3(x, terrain.h(x, zs + 5.0) - 0.55, zs))
 		x += 2.0
-	_ribbon(pts, 1.7, Color(0.30, 0.55, 0.65, 0.85))
+	EnvUtil.ribbon(self, pts, 2.9, EnvUtil.water_material(Color(0.34, 0.56, 0.56, 0.8), Color(0.10, 0.28, 0.32, 0.95)))
 	var rp := []
 	var z := -290.0
 	while z >= -700.0:
 		rp.append(Vector3(terrain.river_x(z), -83.0, z))
 		z -= 8.0
-	_ribbon(rp, 14.0, Color(0.34, 0.50, 0.50, 0.9))
-	# the stream murmurs where it crosses the path
+	EnvUtil.ribbon(self, rp, 14.0, EnvUtil.water_material(Color(0.36, 0.52, 0.50, 0.9), Color(0.12, 0.26, 0.28, 0.98), 0.0, 0.25, 0.4))
+	# the stream murmurs where it crosses the path; the bridge is the only safe way over
+	var bz: float = terrain.stream_z(BRIDGE_X)
 	var snd := Node3D.new()
-	snd.position = Vector3(-4, terrain.h(-4, terrain.stream_z(-4)), terrain.stream_z(-4))
+	snd.position = Vector3(BRIDGE_X, terrain.h(BRIDGE_X, bz + 5.0) - 0.5, bz)
 	add_child(snd)
 	Sfx.make_loop_3d("stream", snd, 2.0, 70.0)
+	var by: float = terrain.h(BRIDGE_X, bz + 5.0) + 0.04
+	EnvUtil.deck(self, Vector2(BRIDGE_X, bz - 4.3), Vector2(BRIDGE_X, bz + 4.3), by, "bridge", 3.4)
 
 
 # =====================================================================
@@ -378,6 +305,16 @@ func _build_village() -> void:
 		_place(stool, Vector2(5.5 + cos(a) * 1.1, 28 + sin(a) * 1.1))
 	_block(Vector2(5.5, 28), 2.5, true)
 	_place(PropsScript.jebena_set(), Vector2(5.5, 28))
+	var board := Node3D.new()
+	PropsScript.box(board, Vector3(1.1, 0.1, 0.44), Color(0.45, 0.30, 0.17), Vector3(0, 0.32, 0), "wood")
+	for i in 6:
+		for r in 2:
+			PropsScript.sphere(board, 0.045, Color(0.14, 0.09, 0.06), Vector3(-0.42 + i * 0.168, 0.375, -0.1 + r * 0.2), "", Vector3(1, 0.4, 1))
+	for dx in [-0.45, 0.45]:
+		PropsScript.box(board, Vector3(0.1, 0.3, 0.3), Color(0.38, 0.26, 0.15), Vector3(dx, 0.15, 0), "wood")
+	_place(board, Vector2(7.6, 31.0), 0.0, 0.4)
+	gebeta_spot = _make_interactable(Vector2(7.6, 31.0), 2.6)
+	gebeta_spot.interacted.connect(func(_w): _open_gebeta())
 	_block(Vector2(0, 28), 4.0)
 
 
@@ -467,6 +404,12 @@ func _build_old_wanza() -> void:
 	var t := PropsScript.acacia(3.0, 4242)
 	_place(t, Vector2(-18, -52))
 	_block(Vector2(-18, -52), 9.0, true)
+	var mat := Node3D.new()
+	PropsScript.cyl(mat, 1.7, 1.7, 0.05, Color(0.78, 0.35, 0.2), Vector3(0, 0.03, 0), "cloth")
+	PropsScript.cyl(mat, 1.2, 1.2, 0.06, Color(0.95, 0.85, 0.4), Vector3(0, 0.035, 0), "cloth")
+	_place(mat, Vector2(-14.0, -50.0))
+	eskista_spot = _make_interactable(Vector2(-14.0, -50.0), 3.0, false)
+	eskista_spot.interacted.connect(func(_w): _open_eskista())
 	for i in 6:
 		var a := 0.5 + i * 0.85
 		var s := PropsScript.boulder(_rng, 0.5)
@@ -862,6 +805,9 @@ func _refresh_state() -> void:
 	hana.enabled = hana.enabled and Game.stage != Game.Stage.GUARD
 	var pr := Game.t("ui.prompt")
 	shop_spot.prompt_text = pr % Game.t("prompt.shop")
+	gebeta_spot.prompt_text = pr % Game.t("prompt.gebeta")
+	eskista_spot.prompt_text = pr % Game.t("prompt.eskista")
+	eskista_spot.enabled = Game.stage >= Game.Stage.TRAVEL and Game.stage <= Game.Stage.PHOTO
 	look_spot.prompt_text = pr % Game.t("prompt.lookout")
 	rest_spot.prompt_text = pr % Game.t("prompt.bench")
 	lean_spot.prompt_text = pr % Game.t("prompt.leanto")
@@ -924,6 +870,7 @@ func _process(delta: float) -> void:
 		hud.set_nav(true, ang, " %d m" % int(to.length()))
 
 	_update_wind()
+	_check_hazard(delta)
 	_update_abilities(delta)
 	_update_beans()
 	_check_landmarks()
@@ -992,7 +939,6 @@ func _check_landmarks() -> void:
 		hud.subtitle(Game.t("hana.name"), Game.t(lm["comment"]))
 		Game.route_index += 1
 		Game.notify_progress()
-
 
 func _update_hana(delta: float) -> void:
 	var rig = hana.get_meta("rig")
@@ -1161,6 +1107,7 @@ func _on_photo_requested() -> void:
 
 
 func _finish_journey() -> void:
+	Game.mark_region_completed("amhara")
 	Game.set_stage(Game.Stage.DONE)
 	player.input_enabled = false
 	hud.set_end(Game.t("end.title"), Game.t("end.body"), true)
@@ -1540,10 +1487,66 @@ func _start_guard_again() -> void:
 	get_tree().reload_current_scene()
 
 
+# =====================================================================
+# Water hazard: the stream is deep. Cross by the bridge or you are swept away.
+# =====================================================================
+func _check_hazard(delta: float) -> void:
+	_respawn_cool = maxf(0.0, _respawn_cool - delta)
+	_cp_t -= delta
+	var p: Vector3 = player.global_position
+	var zs: float = terrain.stream_z(p.x)
+	var dz := absf(p.z - zs)
+	var rim: float = terrain.h(p.x, p.z) + terrain.stream_carve(p.x, p.z)
+	if dz < 3.0 and p.y < rim - 0.9 and _respawn_cool <= 0.0:
+		_respawn_cool = 1.5
+		hud.toast(Game.t("toast.swept"), 3.0)
+		hud.flash()
+		Sfx.play("splash", 0.0)
+		player.global_position = _checkpoint + Vector3(0, 0.4, 0)
+		player.velocity = Vector3.ZERO
+		return
+	if _cp_t <= 0.0 and player.is_on_floor() and (dz > 6.0 or p.y > rim - 0.15):
+		_cp_t = 0.3
+		_checkpoint = p
 
 
+# =====================================================================
+# Traditional games
+# =====================================================================
+func _start_overlay(ov: Control, on_done: Callable) -> void:
+	if _in_dialogue:
+		ov.queue_free()
+		return
+	hud.add_child(ov)
+	player.input_enabled = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	ov.finished.connect(func(res):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		player.input_enabled = true
+		on_done.call(res))
 
 
+func _open_gebeta() -> void:
+	var gb = GebetaScript.new()
+	gb.setup(Game.t("almaz.name"))
+	_start_overlay(gb, func(res):
+		var n := 6 if res["won"] else 2
+		Game.beans += n
+		hud.set_beans(Game.beans)
+		hud.toast(Game.tf("toast.game_beans", [n]), 3.0)
+		Sfx.play("bean"))
 
 
-
+func _open_eskista() -> void:
+	var r = RhythmScript.new()
+	r.setup("eskista")
+	hana.get_meta("rig").emote = "dance"
+	player.rig.emote = "dance"
+	_start_overlay(r, func(res):
+		hana.get_meta("rig").emote = ""
+		player.rig.emote = ""
+		var n: int = int(res["stars"]) * 3
+		Game.beans += n
+		hud.set_beans(Game.beans)
+		hud.toast(Game.tf("toast.dance_result", [res["score"], n]), 4.0)
+		hud.subtitle(Game.t("hana.name"), Game.t("hana.eskista_" + ("good" if res["stars"] >= 2 else "meh")), 5.0))

@@ -18,8 +18,11 @@ All shaders (`shaders/*.gdshader`) are original. Leaf, bark, mud, thatch, cloth 
 ## Textures
 None external. Optional CC0 photo textures can be added to `assets/textures/` (log each one here).
 
-## Future font to add (Phase 5)
-Noto Sans Ethiopic (SIL OFL 1.1) - verify exact license file and add here when downloaded.
+## Fonts
+Noto Sans Ethiopic (variable), SIL Open Font License 1.1, source: github.com/google/fonts (ofl/notosansethiopic). Keep the OFL text in credits.
+
+## Speech
+Placeholder voices generated with eSpeak NG (GPL-3.0 program; generated audio generally unrestricted, verify). To be replaced by recorded actors.
 
 ## Rules
 - Prefer original or CC0. For CC-BY record author + link + required credit text.

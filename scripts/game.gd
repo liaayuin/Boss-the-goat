@@ -5,14 +5,15 @@ extends Node
 signal stage_changed
 signal text_scale_changed
 signal passport_changed
+signal chapter_completion_changed
 
-const PASSPORT_STAMP_KEYS := ["hello", "good_neighbor", "old_wanza", "stream", "fork", "shepherd_rest", "goat_whisperer", "viewpoint", "memory_maker", "football_legend", "dance_break"]
+const PASSPORT_STAMP_KEYS := ["hello", "good_neighbor", "old_wanza", "stream", "fork", "shepherd_rest", "goat_whisperer", "viewpoint", "memory_maker", "football_legend", "dance_break", "addis_entoto", "addis_meskel", "addis_piazza", "addis_merkato", "addis_museum", "addis_cafe"]
 
 enum Stage { START, COLLECT, RETURN, TRAVEL, GOAT, PHOTO, DONE, GUARD }
 
 const GRASS_NEEDED := 3
 const ROUTE_NAME_KEYS := ["lm.tree", "lm.stream", "lm.fork", "lm.rest", "lm.view"]
-const LANGUAGES := {"en": "English"}  # "am" and "om" arrive in Phase 5 after fluent-speaker review
+const LANGUAGES := {"en": "English", "am": "አማርኛ", "om": "Afaan Oromoo"}  # Draft translations; see docs/localization.md
 const TEXT_SCALE_NORMAL := 1.0
 const TEXT_SCALE_LARGE := 1.35
 
@@ -27,6 +28,7 @@ var beans: int = 0
 var upgrades := {"shout": 0, "boots": 0, "ball": 0}
 var photos: int = 0
 var passport_stamps: Array[String] = []
+var completed_regions: Array[String] = []
 var player_look := {"skin": 2, "hair": 0, "jacket": 0}
 const HAIR_STYLES := ["short", "afro", "braids", "bun", "cap"]
 const JACKET_COLORS := [Color(0.20, 0.42, 0.62), Color(0.75, 0.25, 0.18), Color(0.22, 0.50, 0.30), Color(0.92, 0.72, 0.15)]
@@ -34,9 +36,11 @@ var regions: Array = []
 var language: String = "en"
 var text_scale: float = TEXT_SCALE_NORMAL
 var _strings: Dictionary = {}
+var ui_font: Font
 
 
 func _ready() -> void:
+	_setup_font()
 	_setup_input()
 	load_language(language)
 	load_regions()
@@ -58,12 +62,26 @@ func add_passport_stamp(stamp_id: String) -> void:
 	if not PASSPORT_STAMP_KEYS.has(stamp_id) or passport_stamps.has(stamp_id):
 		return
 	passport_stamps.append(stamp_id)
+	_save_progress()
+	passport_changed.emit()
+
+
+func mark_region_completed(region_id: String) -> void:
+	if completed_regions.has(region_id):
+		return
+	completed_regions.append(region_id)
+	_save_progress()
+	chapter_completion_changed.emit()
+
+
+func _save_progress() -> void:
 	var cfg := ConfigFile.new()
+	cfg.load("user://abay_passport.cfg")
 	cfg.set_value("passport", "stamps", passport_stamps)
+	cfg.set_value("progress", "completed_regions", completed_regions)
 	var err := cfg.save("user://abay_passport.cfg")
 	if err != OK:
-		push_warning("Could not save the Journey Passport.")
-	passport_changed.emit()
+		push_warning("Could not save Journey Passport progress.")
 
 
 func _load_passport() -> void:
@@ -75,6 +93,11 @@ func _load_passport() -> void:
 		for stamp_id in saved:
 			if stamp_id is String and PASSPORT_STAMP_KEYS.has(stamp_id) and not passport_stamps.has(stamp_id):
 				passport_stamps.append(stamp_id)
+	var completed: Variant = cfg.get_value("progress", "completed_regions", [])
+	if completed is Array:
+		for region_id in completed:
+			if region_id is String and not completed_regions.has(region_id):
+				completed_regions.append(region_id)
 
 
 func set_stage(new_stage: int) -> void:
@@ -114,19 +137,34 @@ func load_regions() -> void:
 
 
 # ---------- Strings ----------
-func load_language(code: String) -> void:
-	var path := "res://data/strings_%s.json" % code
+func _setup_font() -> void:
+	# Noto Sans Ethiopic supplies Ge'ez glyphs while preserving the current UI font.
+	var eth: Font = load("res://assets/fonts/NotoSansEthiopic.ttf")
+	if eth != null:
+		var fv := FontVariation.new()
+		fv.base_font = ThemeDB.fallback_font
+		fv.fallbacks = [eth]
+		ui_font = fv
+		ThemeDB.fallback_font = fv
+
+
+func _read_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
-		path = "res://data/strings_en.json"
-		code = "en"
+		return {}
 	var f := FileAccess.open(path, FileAccess.READ)
 	var parsed = JSON.parse_string(f.get_as_text())
-	if parsed is Dictionary:
-		_strings = parsed
-		language = code
-	else:
-		push_error("Could not parse " + path)
+	return parsed if parsed is Dictionary else {}
 
+
+## English remains the fallback when a draft translation has no matching key.
+func load_language(code: String) -> void:
+	_strings = _read_json("res://data/strings_en.json")
+	language = "en"
+	if code != "en":
+		var tr := _read_json("res://data/strings_%s.json" % code)
+		if not tr.is_empty():
+			_strings.merge(tr, true)
+			language = code
 
 func t(key: String) -> String:
 	return str(_strings.get(key, key))

@@ -3,10 +3,12 @@ extends Control
 ## "You in the game" appearance picker + language + controls on the right.
 
 const WORLD_SCENE := "res://scenes/world.tscn"
+const REGION_SCENE := "res://scenes/region_world.tscn"
 
 var _region_opt: OptionButton
 var _region_info: Label
 var _start_btn: Button
+var _guard_btn: Button
 
 
 func _label(text: String, size: int, color: Color, wrap: bool = true, min_w: float = 0.0) -> Label:
@@ -30,7 +32,7 @@ func _ready() -> void:
 	bg.color = Color(0.15, 0.11, 0.08)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	# Original dawn palette built in Godot, so the menu stays crisp without external assets.
+	# Original dawn palette built with native UI nodes for a crisp responsive menu.
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color("17253a"))
 	gradient.add_point(0.52, Color("59445a"))
@@ -60,10 +62,7 @@ func _ready() -> void:
 	sun.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sun_style := StyleBoxFlat.new()
 	sun_style.bg_color = Color(1.0, 0.76, 0.42, 0.88)
-	sun_style.corner_radius_top_left = 44
-	sun_style.corner_radius_top_right = 44
-	sun_style.corner_radius_bottom_left = 44
-	sun_style.corner_radius_bottom_right = 44
+	sun_style.set_corner_radius_all(44)
 	sun.add_theme_stylebox_override("panel", sun_style)
 	add_child(sun)
 
@@ -111,6 +110,7 @@ func _ready() -> void:
 		Sfx.play("ui_confirm")
 		get_tree().change_scene_to_file(WORLD_SCENE))
 	left.add_child(guard)
+	_guard_btn = guard
 	var quit := Button.new()
 	quit.text = Game.t("menu.quit")
 	Game.style_text(quit, 18)
@@ -141,12 +141,13 @@ func _ready() -> void:
 	var lang_row := HBoxContainer.new()
 	lang_row.add_child(_label(Game.t("menu.language") + ":", 16, Color(0.9, 0.9, 0.85), false))
 	var opt := OptionButton.new()
-	for code in Game.LANGUAGES:
+	var codes: Array = Game.LANGUAGES.keys()
+	for code in codes:
 		opt.add_item(Game.LANGUAGES[code])
-	opt.add_item("Amharic (coming soon)")
-	opt.add_item("Afaan Oromo (coming soon)")
-	opt.set_item_disabled(1, true)
-	opt.set_item_disabled(2, true)
+	opt.select(codes.find(Game.language))
+	opt.item_selected.connect(func(i):
+		Game.load_language(codes[i])
+		get_tree().reload_current_scene())
 	Game.style_text(opt, 15)
 	lang_row.add_child(opt)
 	right.add_child(lang_row)
@@ -177,11 +178,14 @@ func _on_region_selected(index: int) -> void:
 	var r: Dictionary = Game.regions[index]
 	Game.region = r["id"]
 	var status := Game.t("region.status.playable") if r["playable"] else Game.t("region.status.planned")
+	if Game.completed_regions.has(String(r["id"])):
+		status += " · " + Game.t("region.status.completed")
 	_region_info.text = Game.t("region.%s.summary" % r["id"]) + "\n[" + status + "]"
 	_start_btn.disabled = not r["playable"]
+	_guard_btn.visible = r["id"] == "amhara"
 
 
 func _on_start() -> void:
 	Game.mode = "story"
 	Sfx.play("ui_confirm")
-	get_tree().change_scene_to_file(WORLD_SCENE)
+	get_tree().change_scene_to_file(WORLD_SCENE if Game.region == "amhara" else REGION_SCENE)

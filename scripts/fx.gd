@@ -11,7 +11,8 @@ var _butterflies: Array = []
 var _birds: Array = []
 var _rng := RandomNumberGenerator.new()
 
-const BIRD_CENTER := Vector3(0, 12, -330)
+var bird_center := Vector3(0, 12, -330)
+var with_butterflies := true
 
 
 func setup(p, hfn: Callable, quality: int) -> void:
@@ -22,7 +23,7 @@ func setup(p, hfn: Callable, quality: int) -> void:
 	_leaves = _make_particles(36 if quality > 0 else 14, 9.0, Color(0.62, 0.52, 0.22, 0.95), 0.13, Vector3(0.8, -0.35, 0.3), Vector3(30, 6, 30), 1.5)
 	add_child(_dust)
 	add_child(_leaves)
-	var nb := 14 if quality > 0 else 6
+	var nb := (14 if quality > 0 else 6) if with_butterflies else 0
 	for i in nb:
 		_butterflies.append(_make_butterfly(i))
 	for i in 7:
@@ -160,7 +161,7 @@ func _process(delta: float) -> void:
 		var ph2: float = float(bd.get_meta("phase")) + _t * float(bd.get_meta("speed"))
 		var rr: float = bd.get_meta("radius")
 		var hh: float = bd.get_meta("height")
-		var pos2 := BIRD_CENTER + Vector3(cos(ph2) * rr, hh + sin(ph2 * 1.7) * 2.0, sin(ph2) * rr)
+		var pos2 := bird_center + Vector3(cos(ph2) * rr, hh + sin(ph2 * 1.7) * 2.0, sin(ph2) * rr)
 		bd.look_at_from_position(pos2, pos2 + Vector3(-sin(ph2), 0.0, cos(ph2)), Vector3.UP)
 		var f2 := sin(_t * 2.2 + ph2 * 3.0) * 0.28
 		bd.get_node("WL").rotation.z = f2

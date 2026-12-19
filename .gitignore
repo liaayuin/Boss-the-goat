@@ -2,3 +2,6 @@
 *.import
 export/
 *.translation
+
+__pycache__/
+*.py[cod]

@@ -22,7 +22,7 @@
 
 ## Phase 3 questions
 1. Do the characters (Hana, Ayat Almaz, Biniam) feel right? Any name or personality you want changed?
-2. Is "Claude as an in-game phone assistant" what you meant by "put you in the game"? (If you meant you, the player, as a character, the appearance picker does that.)
+2. Is "Abay Buddy as an in-game phone assistant" what you meant by "put you in the game"? (If you meant you, the player, as a character, the appearance picker does that.)
 3. Can you get one Ethiopian reviewer to read data/strings_en.json and play once? That single step improves accuracy more than anything I can do.
 4. For real realism: can you take or license photos/textures of the Lake Tana / Blue Nile Gorge area (or pick CC0 ones that match)?
 5. Do you have a PC spec and a target phone so I can profile performance?

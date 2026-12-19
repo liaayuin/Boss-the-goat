@@ -35,4 +35,3 @@ and fiction kept separate, all text in data/strings_en.json so reviewers and tra
 ## Questions for reviewers
 Is the grandmother's name/term right? Is the teasing tone respectful? Are the outfits, house shapes and the grass-on-
 the-floor custom accurate for this area? Is anything awkward or stereotypical? Are there modern details we are missing?
-

@@ -1,7 +1,26 @@
 [
-  {"id": "amhara", "playable": true},
-  {"id": "afar", "playable": false},
-  {"id": "harari", "playable": false},
-  {"id": "tigray", "playable": false},
-  {"id": "oromia", "playable": false}
+  {
+    "id": "addis_ababa",
+    "playable": true
+  },
+  {
+    "id": "amhara",
+    "playable": true
+  },
+  {
+    "id": "afar",
+    "playable": true
+  },
+  {
+    "id": "harari",
+    "playable": true
+  },
+  {
+    "id": "tigray",
+    "playable": true
+  },
+  {
+    "id": "oromia",
+    "playable": true
+  }
 ]

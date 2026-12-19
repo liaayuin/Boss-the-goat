@@ -164,7 +164,7 @@ func _process(delta: float) -> void:
 	_immune = maxf(0.0, _immune - delta)
 	match state:
 		S.SEEK:
-			if target == null or not is_instance_valid(target) or not target.visible or target.get_meta("claimed_by", null) != self:
+			if target == null or not is_instance_valid(target) or not target.visible or (target.get_meta("claimed_by") if target.has_meta("claimed_by") else null) != self:
 				target = target_provider.call(self) if target_provider.is_valid() else null
 				if target == null:
 					_go_leave()

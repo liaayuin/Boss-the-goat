@@ -78,6 +78,10 @@ func build(animal_kind: String, seed_: int = 1) -> void:
 	_body = Node3D.new()
 	add_child(_body)
 	var coat := Color(0.45, 0.30, 0.18) if kind == "goat" else Color(0.92, 0.9, 0.83)
+	if kind == "wolf":
+		coat = Color(0.80, 0.40, 0.16)
+	elif kind == "nyala":
+		coat = Color(0.42, 0.36, 0.30)
 	var dark := Color(0.18, 0.12, 0.09)
 	if kind == "sheep":
 		for i in 7:
@@ -86,6 +90,10 @@ func build(animal_kind: String, seed_: int = 1) -> void:
 	else:
 		_p(_body, _cap(0.2, 0.85), coat, Vector3(0, 0.62, 0), Vector3(1, 1, 1), Vector3(PI / 2.0, 0, 0))
 		_p(_body, _sph(0.14), Color(0.92, 0.9, 0.85), Vector3(0.1, 0.7, -0.05), Vector3(0.6, 0.5, 1.3))  # white patch
+		if kind == "nyala":
+			for k in 5:
+				_p(_body, _box_small(), Color(0.9, 0.88, 0.8), Vector3(0.19, 0.65, -0.3 + k * 0.15), Vector3(0.4, 1.4, 3.0))
+				_p(_body, _box_small(), Color(0.9, 0.88, 0.8), Vector3(-0.19, 0.65, -0.3 + k * 0.15), Vector3(0.4, 1.4, 3.0))
 		_p(_body, _box_small(), coat.darkened(0.2), Vector3(0, 0.78, -0.48), Vector3.ONE, Vector3(0.9, 0, 0))  # tail
 	# legs
 	for lx in [-0.12, 0.12]:
@@ -108,11 +116,13 @@ func build(animal_kind: String, seed_: int = 1) -> void:
 		_p(face, _sph(0.016), Color(0.9, 0.85, 0.3), Vector3(sx * 0.07, 0.04, 0.07))
 		_p(face, _sph(0.008), Color.BLACK, Vector3(sx * 0.074, 0.04, 0.078), Vector3(0.4, 1.0, 1.0))
 		_p(face, _sph(0.05), coat.darkened(0.1), Vector3(sx * 0.11, 0.0, -0.03), Vector3(0.3, 0.6, 1.2), Vector3(0, 0, sx * 0.5))  # ears
-		if kind == "goat":
-			_p(face, _cone(0.025, 0.2), Color(0.8, 0.75, 0.62), Vector3(sx * 0.05, 0.14, -0.03), Vector3.ONE, Vector3(-0.8, 0, sx * 0.2))
+		if kind == "goat" or kind == "nyala":
+			_p(face, _cone(0.025, 0.2 if kind == "goat" else 0.4), Color(0.8, 0.75, 0.62), Vector3(sx * 0.05, 0.14, -0.03), Vector3.ONE, Vector3(-0.8, 0, sx * 0.2))
 	if kind == "goat":
 		_p(face, _cone(0.02, 0.1), Color(0.9, 0.88, 0.8), Vector3(0, -0.11, 0.08), Vector3.ONE, Vector3(PI, 0, 0))  # beard
 	_p(face, _sph(0.022), Color(0.15, 0.1, 0.1), Vector3(0, -0.01, 0.15))
+	if kind == "nyala":
+		scale = Vector3.ONE * 1.5
 
 
 func _box_small() -> BoxMesh:

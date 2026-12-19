@@ -20,6 +20,12 @@ const PROFILES := {
 	"biniam.name": {"blips": ["blip_2", "blip_4"], "pitch": 1.12},
 	"claude.name": {"blips": ["blip_claude"], "pitch": 1.0},
 	"narrator.name": {"blips": ["blip_3"], "pitch": 0.9},
+	"hawa.name": {"blips": ["blip_1", "blip_2"], "pitch": 1.25},
+	"ali.name": {"blips": ["blip_3", "blip_4"], "pitch": 0.85},
+	"nuriya.name": {"blips": ["blip_2", "blip_1"], "pitch": 1.35},
+	"shop.name": {"blips": ["blip_4", "blip_3"], "pitch": 0.95},
+	"meaza.name": {"blips": ["blip_1", "blip_2"], "pitch": 1.3},
+	"lalise.name": {"blips": ["blip_2", "blip_1"], "pitch": 1.4},
 }
 
 
