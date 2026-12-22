@@ -22,12 +22,12 @@ The goal is a warm, funny adventure with satisfying little activities and places
 
 ## Playable chapters
 
-- **Addis Ababa** — six postcard stops and an original rhythm challenge in a fictional city route.
-- **Amhara Highlands** — Wanza Hill, Boss the goat, the Abay gorge, football, Gebeta, and rhythm activities.
-- **Afar** — a fictional salt-land route and photo expedition.
-- **Harari** — a walled-city-inspired route, market errands, and Gebeta.
-- **Tigray** — a fictional highland route and rhythm activity.
-- **Oromia** — a Bale-inspired route, wildlife spotting, and a short Buna interaction.
+- **Addis Ababa** —> six postcard stops and an original rhythm challenge in a fictional city route.
+- **Amhara Highlands** —> Wanza Hill, Boss the goat, the Abay gorge, football, Gebeta, and rhythm activities.
+- **Afar** —> a fictional salt-land route and photo expedition.
+- **Harari** —> a walled-city-inspired route, market errands, and Gebeta.
+- **Tigray** —> a fictional highland route and rhythm activity.
+- **Oromia** —> a Bale-inspired route, wildlife spotting, and a short Buna interaction.
 
 ## Regional cities roadmap
 
