@@ -8,18 +8,26 @@
 
 <p align="center"><strong>🚧 Ongoing project · In active development · Not finished</strong></p>
 
-Explore fictional chapters inspired by Ethiopian landscapes and city life. Meet characters, follow short routes, try playful challenges, take photos, and collect memories in your Journey Passport. Boss the goat may have his own route planned.
+Explore fictional chapters inspired by Ethiopian landscapes and city life. One minute you’re following a scenic trail; the next you’re trying to herd a goat whose navigation system is apparently powered by snacks.
 
 > Messi is the GOAT on the pitch. Boss is the GOAT when the objective says “stay on the path.” Neither is easy to handle.
 
+## Your next ten minutes
+
+Meet the locals, pick up the trail, and see where the day takes you. Help with a village errand, attempt to negotiate with Boss, kick a football, try a quick rhythm or Gebeta challenge, then snap a postcard for your Journey Passport. Ask Abay Buddy for a hint when you’re stuck; ask twice if you want to hear the goat’s version of events.
+
+**Explore · interact · play · take a photo · collect a memory · repeat**
+
+The goal is a warm, funny adventure with satisfying little activities and places worth stopping to look at. It’s a prototype today, and still growing into that bigger journey.
+
 ## Playable chapters
 
-- **Addis Ababa** —> six postcard stops and an original rhythm challenge in a fictional city route.
-- **Amhara Highlands** —> Wanza Hill, Boss the goat, the Abay gorge, football, Gebeta, and rhythm activities.
-- **Afar** —> a fictional salt-land route and photo expedition.
-- **Harari** —> a walled-city-inspired route, market errands, and Gebeta.
-- **Tigray** —> a fictional highland route and rhythm activity.
-- **Oromia** —> a Bale-inspired route, wildlife spotting, and a short Buna interaction.
+- **Addis Ababa** — six postcard stops and an original rhythm challenge in a fictional city route.
+- **Amhara Highlands** — Wanza Hill, Boss the goat, the Abay gorge, football, Gebeta, and rhythm activities.
+- **Afar** — a fictional salt-land route and photo expedition.
+- **Harari** — a walled-city-inspired route, market errands, and Gebeta.
+- **Tigray** — a fictional highland route and rhythm activity.
+- **Oromia** — a Bale-inspired route, wildlife spotting, and a short Buna interaction.
 
 ## Regional cities roadmap
 

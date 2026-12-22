@@ -56,6 +56,8 @@ var _blocked: Array = []
 var _wild: Array = []
 var _camels: Array = []
 var _bridge_mid := Vector2.ZERO
+var _hint_count := 0
+var _last_hint_time := -100.0
 
 
 func _ready() -> void:
@@ -1114,7 +1116,13 @@ func _on_emote(_kind: String) -> void:
 func _on_hint() -> void:
 	if hud.end_visible():
 		return
-	hud.phone_message(Game.t("claude.r_hint_%d" % clampi(Game.stage, 0, 5)), 8.0)
+	_hint_count += 1
+	var hint_key := "claude.r_hint_%d" % clampi(Game.stage, 0, 5)
+	if _time - _last_hint_time < 14.0 or _hint_count % 3 == 0:
+		var joke_keys := ["buddy.city_joke_1", "buddy.city_joke_2", "buddy.city_joke_3"]
+		hint_key = joke_keys[(_hint_count / 3) % joke_keys.size()]
+	_last_hint_time = _time
+	hud.phone_message(Game.t(hint_key), 8.0)
 	Sfx.play("phone_ping", -4.0)
 
 
