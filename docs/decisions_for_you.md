@@ -26,3 +26,16 @@
 3. Can you get one Ethiopian reviewer to read data/strings_en.json and play once? That single step improves accuracy more than anything I can do.
 4. For real realism: can you take or license photos/textures of the Lake Tana / Blue Nile Gorge area (or pick CC0 ones that match)?
 5. Do you have a PC spec and a target phone so I can profile performance?
+
+
+## Step 0 decisions (this session)
+1. **Project name: "Boss the Goat".** Applied to `project.godot` (window title), `data/strings_*.json` (`menu.title`, same Latin name in all three languages) and README.
+   "Abay: The Living Journey" is retired as the title; "Abay" remains the name of the river and the Amhara-chapter story. Easy to reverse: one string + `project.godot`.
+2. `.gitignore` now ignores `.godot/`, export builds, `backup_*/`, `*.zip`, `*.log`. The tracked `backup_phase4_before_phase5/` folder was NOT deleted.
+3. Audit and plan written (`docs/audit.md`, `docs/plan.md`). No feature code changed.
+
+## Open questions for you (answers unblock Phase 1+)
+- Commit the current working tree as a baseline (43 untracked, 23 modified, 51 deleted tracked files)? And run `git rm -r --cached backup_phase4_before_phase5` to stop tracking it?
+- Art: stylized painterly/toon is the plan. Do you want Blender-authored assets (needs a Blender-capable artist) or CC0 packs (Kenney, Quaternius, Poly Haven)?
+- Target phone for performance tests (model/RAM)? Without one, Phase 6 numbers are estimates.
+- Who are your first Ethiopian reviewers per language/region? The 48 missing am/om keys will be added as drafts, never shipped as final.
