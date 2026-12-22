@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/boss-goat-banner.svg" alt="Boss the Goat overlooking the Ethiopian highlands" width="100%">
+  <img src="./assets/brand/boss-goat-banner.svg" alt="Boss the Goat overlooking the Ethiopian highlands" width="100%">
 </p>
 
 <h1 align="center">Abay: The Living Journey</h1>
